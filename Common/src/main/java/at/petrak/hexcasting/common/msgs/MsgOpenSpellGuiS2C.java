@@ -4,6 +4,7 @@ import at.petrak.hexcasting.api.HexAPI;
 import at.petrak.hexcasting.api.casting.eval.ResolvedPattern;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
+import at.petrak.hexcasting.api.utils.CodecUtils;
 import at.petrak.hexcasting.api.utils.HexUtils;
 import at.petrak.hexcasting.client.gui.GuiSpellcasting;
 import net.minecraft.client.Minecraft;
@@ -43,7 +44,7 @@ public record MsgOpenSpellGuiS2C(InteractionHand hand, List<ResolvedPattern> pat
                     Optional::ofNullable
             ), MsgOpenSpellGuiS2C::ravenmind,
             ByteBufCodecs.VAR_INT, MsgOpenSpellGuiS2C::parenCount,
-            HexUtils.VEC2_STREAM_CODEC, MsgOpenSpellGuiS2C::panOffset,
+            CodecUtils.VEC2_STREAM_CODEC, MsgOpenSpellGuiS2C::panOffset,
             MsgOpenSpellGuiS2C::new
     );
 

@@ -2,6 +2,7 @@ package at.petrak.hexcasting.common.msgs;
 
 import at.petrak.hexcasting.api.HexAPI;
 import at.petrak.hexcasting.api.casting.eval.env.StaffCastEnv;
+import at.petrak.hexcasting.api.utils.CodecUtils;
 import at.petrak.hexcasting.api.utils.HexUtils;
 import at.petrak.hexcasting.client.gui.GuiSpellcasting;
 import at.petrak.hexcasting.common.effects.DissociationEffect;
@@ -27,7 +28,7 @@ public record MsgPannedGridC2S(Vec2 panOffset) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<MsgPannedGridC2S> TYPE = new CustomPacketPayload.Type<>(HexAPI.modLoc("pan_cs"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, MsgPannedGridC2S> STREAM_CODEC = StreamCodec.composite(
-            HexUtils.VEC2_STREAM_CODEC, MsgPannedGridC2S::panOffset,
+            CodecUtils.VEC2_STREAM_CODEC, MsgPannedGridC2S::panOffset,
             MsgPannedGridC2S::new
     );
 

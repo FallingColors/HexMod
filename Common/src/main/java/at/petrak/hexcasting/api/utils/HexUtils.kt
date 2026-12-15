@@ -345,18 +345,3 @@ fun <T : Iota> validateIota(iota: T, serverLevel: ServerLevel): Iota {
 fun <T : Iota> validateIotaList(iotaList: TreeList<T>, serverLevel: ServerLevel): TreeList<Iota> {
     return iotaList.map { validateIota(it, serverLevel) }
 }
-
-// why is there not already a codec defined for vec2
-@JvmField
-val VEC2_CODEC: Codec<Vec2> = RecordCodecBuilder.create<Vec2>({ instance ->
-    instance.group(
-        Codec.FLOAT.fieldOf("x").forGetter { it.x },
-        Codec.FLOAT.fieldOf("y").forGetter { it.y }
-    ).apply(instance, ::Vec2)
-}).orElseGet({ Vec2.ZERO })
-@JvmField
-val VEC2_STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, Vec2> = StreamCodec.composite(
-    ByteBufCodecs.FLOAT, Vec2::x,
-    ByteBufCodecs.FLOAT, Vec2::y,
-    ::Vec2
-)

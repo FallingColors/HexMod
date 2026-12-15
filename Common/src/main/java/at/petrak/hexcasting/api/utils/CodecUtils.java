@@ -1,19 +1,38 @@
 package at.petrak.hexcasting.api.utils;
 
 import com.mojang.datafixers.util.Function7;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.phys.Vec2;
 
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 
 /**
- * Various helper functions for creating codecs. This is written in Java because writing codecs in Kotlin
+ * Various codec helper functions and additional codecs. This is written in Java because writing codecs in Kotlin
  * causes some annoying warnings and type inference issues.
  */
 public class CodecUtils {
+    /** Vanilla does not provide a Vec2 codec for some reason, so we define our own. */
+    public static Codec<Vec2> VEC2_CODEC = RecordCodecBuilder.<Vec2>create(instance ->
+        instance.group(
+            Codec.FLOAT.fieldOf("x").forGetter(vec -> vec.x),
+            Codec.FLOAT.fieldOf("y").forGetter(vec -> vec.y)
+        ).apply(instance, Vec2::new)
+    ).orElse(Vec2.ZERO);
+
+    /** Vanilla does not provide a Vec2 codec for some reason, so we define our own. */
+    public static StreamCodec<RegistryFriendlyByteBuf, Vec2> VEC2_STREAM_CODEC = StreamCodec.composite(
+        ByteBufCodecs.FLOAT, vec -> vec.x,
+        ByteBufCodecs.FLOAT, vec -> vec.y,
+        Vec2::new
+    );
+
     /**
      * Vanilla provides a Codec that works like this ({@link com.mojang.serialization.codecs.DispatchedMapCodec}),
      * but there's no equivalent StreamCodec, so we implement our own based on the mechanics of that class

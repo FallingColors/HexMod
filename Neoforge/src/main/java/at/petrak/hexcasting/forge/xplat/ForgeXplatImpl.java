@@ -22,6 +22,7 @@ import at.petrak.hexcasting.api.pigment.FrozenPigment;
 import at.petrak.hexcasting.api.player.AltioraAbility;
 import at.petrak.hexcasting.api.player.FlightAbility;
 import at.petrak.hexcasting.api.player.Sentinel;
+import at.petrak.hexcasting.api.utils.CodecUtils;
 import at.petrak.hexcasting.api.utils.HexUtils;
 import at.petrak.hexcasting.common.lib.HexRegistries;
 import at.petrak.hexcasting.common.recipe.ingredient.brainsweep.BrainsweepeeIngredientType;
@@ -235,7 +236,7 @@ public class ForgeXplatImpl implements IXplatAbstractions {
 
     @Override
     public void setPanOffset(ServerPlayer player, Vec2 panOffset) {
-        player.getPersistentData().put(TAG_PAN_OFFSET, HexUtils.VEC2_CODEC.encodeStart(NbtOps.INSTANCE, panOffset).getOrThrow());
+        player.getPersistentData().put(TAG_PAN_OFFSET, CodecUtils.VEC2_CODEC.encodeStart(NbtOps.INSTANCE, panOffset).getOrThrow());
     }
 
     @Override
@@ -303,7 +304,7 @@ public class ForgeXplatImpl implements IXplatAbstractions {
 
     @Override
     public Vec2 getPanOffset(ServerPlayer player) {
-        return HexUtils.VEC2_CODEC.parse(NbtOps.INSTANCE, player.getPersistentData().getCompound(TAG_PAN_OFFSET)).getOrThrow();
+        return CodecUtils.VEC2_CODEC.parse(NbtOps.INSTANCE, player.getPersistentData().getCompound(TAG_PAN_OFFSET)).getOrThrow();
     }
 
     @Override
