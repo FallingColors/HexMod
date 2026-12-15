@@ -5,7 +5,6 @@ import at.petrak.hexcasting.api.casting.eval.ResolvedPattern;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import at.petrak.hexcasting.api.utils.CodecUtils;
-import at.petrak.hexcasting.api.utils.HexUtils;
 import at.petrak.hexcasting.client.gui.GuiSpellcasting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.RegistryFriendlyByteBuf;
