@@ -206,6 +206,7 @@ object FabricHexInitializer : ModInitializer {
         HexRecipeStuffRegistry.register()
 
         HexParticles.register()
+        HexArmorMaterials.register()
 
         HexLootFunctions.register()
 

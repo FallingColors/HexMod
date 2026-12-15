@@ -6,7 +6,6 @@ import at.petrak.hexcasting.api.pigment.FrozenPigment;
 import at.petrak.hexcasting.api.player.Sentinel;
 import at.petrak.hexcasting.xplat.IXplatAbstractions;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -15,13 +14,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ShulkerBullet;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Collections;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.function.Consumer;
@@ -110,20 +106,5 @@ public class HexAPIImpl implements HexAPI {
     @Override
     public FrozenPigment getColorizer(Player player) {
         return IXplatAbstractions.INSTANCE.getPigment(player);
-    }
-
-    ArmorMaterial ARMOR_MATERIAL = new ArmorMaterial(
-            Collections.emptyMap(),
-            0,
-            SoundEvents.ARMOR_EQUIP_LEATHER,
-            () -> Ingredient.EMPTY,
-            Collections.emptyList(), // TODO check textures. If not - use robes here from original code
-            0,
-            0
-    );
-
-    @Override
-    public ArmorMaterial robesMaterial() {
-        return ARMOR_MATERIAL;
     }
 }
