@@ -9,13 +9,19 @@ import at.petrak.hexcasting.api.casting.iota.NullIota
 import at.petrak.hexcasting.api.casting.math.HexCoord
 import at.petrak.hexcasting.api.casting.validateSubIotas
 import at.petrak.hexcasting.api.mod.HexTags
+import com.mojang.datafixers.util.Function6
+import com.mojang.serialization.Codec
+import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.ChatFormatting
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.Registry
 import net.minecraft.nbt.*
+import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.chat.Style
+import net.minecraft.network.codec.ByteBufCodecs
+import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
@@ -58,14 +64,24 @@ fun vecFromNBT(tag: CompoundTag): Vec3 {
         Vec3(tag.getDouble("x"), tag.getDouble("y"), tag.getDouble("z"))
 }
 
-fun Vec2.serializeToNBT(): LongArrayTag =
-    LongArrayTag(longArrayOf(this.x.toDouble().toRawBits(), this.y.toDouble().toRawBits()))
+fun Vec2.serializeToNBT(): CompoundTag {
+    val tag = CompoundTag()
+    tag.putFloat("x", this.x)
+    tag.putFloat("y", this.y)
+    return tag
+}
 
 fun vec2FromNBT(tag: LongArray): Vec2 = if (tag.size != 2) Vec2.ZERO else
     Vec2(
         Double.fromBits(tag[0]).toFloat(),
         Double.fromBits(tag[1]).toFloat(),
     )
+fun vec2FromNBT(tag: CompoundTag): Vec2 {
+    return if (!tag.contains("x") || !tag.contains("y"))
+        Vec2.ZERO
+    else
+        Vec2(tag.getFloat("x"), tag.getFloat("y"))
+}
 
 fun otherHand(hand: InteractionHand) =
     if (hand == InteractionHand.MAIN_HAND) InteractionHand.OFF_HAND else InteractionHand.MAIN_HAND

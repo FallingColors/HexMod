@@ -22,6 +22,7 @@ import at.petrak.hexcasting.api.pigment.FrozenPigment;
 import at.petrak.hexcasting.api.player.AltioraAbility;
 import at.petrak.hexcasting.api.player.FlightAbility;
 import at.petrak.hexcasting.api.player.Sentinel;
+import at.petrak.hexcasting.api.utils.CodecUtils;
 import at.petrak.hexcasting.api.utils.HexUtils;
 import at.petrak.hexcasting.common.lib.HexRegistries;
 import at.petrak.hexcasting.common.recipe.ingredient.brainsweep.BrainsweepeeIngredientType;
@@ -70,6 +71,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
@@ -233,6 +235,11 @@ public class ForgeXplatImpl implements IXplatAbstractions {
     }
 
     @Override
+    public void setPanOffset(ServerPlayer player, Vec2 panOffset) {
+        player.getPersistentData().put(TAG_PAN_OFFSET, CodecUtils.VEC2_CODEC.encodeStart(NbtOps.INSTANCE, panOffset).getOrThrow());
+    }
+
+    @Override
     public boolean isBrainswept(Mob e) {
         return e.getPersistentData().getBoolean(TAG_BRAINSWEPT);
     }
@@ -296,9 +303,15 @@ public class ForgeXplatImpl implements IXplatAbstractions {
     }
 
     @Override
+    public Vec2 getPanOffset(ServerPlayer player) {
+        return CodecUtils.VEC2_CODEC.parse(NbtOps.INSTANCE, player.getPersistentData().getCompound(TAG_PAN_OFFSET)).getOrThrow();
+    }
+
+    @Override
     public void clearCastingData(ServerPlayer player) {
         player.getPersistentData().remove(TAG_VM);
         player.getPersistentData().remove(TAG_PATTERNS);
+        player.getPersistentData().remove(TAG_PAN_OFFSET);
     }
 
     @Override
@@ -581,4 +594,5 @@ public class ForgeXplatImpl implements IXplatAbstractions {
 
     public static final String TAG_VM = "hexcasting:spell_harness";
     public static final String TAG_PATTERNS = "hexcasting:spell_patterns";
+    public static final String TAG_PAN_OFFSET = "hexcasting:pan_offset";
 }
