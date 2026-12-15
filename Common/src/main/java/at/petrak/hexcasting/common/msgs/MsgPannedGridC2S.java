@@ -1,23 +1,17 @@
 package at.petrak.hexcasting.common.msgs;
 
 import at.petrak.hexcasting.api.HexAPI;
-import at.petrak.hexcasting.api.casting.eval.env.StaffCastEnv;
 import at.petrak.hexcasting.api.utils.CodecUtils;
-import at.petrak.hexcasting.api.utils.HexUtils;
-import at.petrak.hexcasting.client.gui.GuiSpellcasting;
 import at.petrak.hexcasting.common.effects.DissociationEffect;
 import at.petrak.hexcasting.common.lib.HexMobEffects;
-import at.petrak.hexcasting.common.misc.HexMobEffect;
 import at.petrak.hexcasting.xplat.IXplatAbstractions;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.phys.Vec2;
-import org.joml.Vector3f;
 
 /**
  * Sent client->server to sync the player's casting grid pan offset and potentially apply the Dissociation debuff
