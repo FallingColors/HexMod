@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.BuddingAmethystBlock;
+import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -28,8 +29,8 @@ public class MixinBuddingAmethystBlock {
     ) {
         int meshCount = 0;
         for (Direction dir : Direction.values()) {
-            BlockPos checkPos = selfPos.relative(dir);
-            if (serverLevel.getBlockState(checkPos).is(HexBlocks.NEURAL_MESH.get())) {
+            BlockState checkState = serverLevel.getBlockState(selfPos.relative(dir));
+            if (checkState.is(HexBlocks.NEURAL_MESH.get()) && MultifaceBlock.hasFace(checkState, dir.getOpposite())) {
                 meshCount++;
             }
         }
