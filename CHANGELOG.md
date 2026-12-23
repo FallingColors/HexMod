@@ -12,9 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Renamed the "Types" guidebook entry to "Type Comparison" for clarity and to avoid conflicting with MoreIotas ([#1371](https://github.com/FallingColors/HexMod/pull/1371)) @Robotgiggle
 - Updated the Flay Mind recipe display in EMI and JEI to include the media cost, matching the guidebook ([#1323](https://github.com/FallingColors/HexMod/pull/1323)) @MEEPofFaith
-- Updated Patchouli dependency from version 83 to version 85 ([#1319](https://github.com/FallingColors/HexMod/pull/1319)) @Robotgiggle
 - Shift-scrolling and the spellbook keybinds now work on any item with the `page_idx` and `page_names` tags ([#1329](https://github.com/FallingColors/HexMod/pull/1329)) @Robotgiggle
+- Updated Patchouli dependency from version 83 to version 85 ([#1319](https://github.com/FallingColors/HexMod/pull/1319)) @Robotgiggle
 
 ### Fixed
 
@@ -30,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Fixed Thoth's Gambit counting one extra pattern towards the pattern limit every iteration ([#1352](https://github.com/FallingColors/HexMod/pull/1352)) @Robotgiggle
 - Fixed an exploit that let you read the pattern from a for-sale Ancient Scroll without buying it ([#1363](https://github.com/FallingColors/HexMod/pull/1363)) @Robotgiggle
 - Fixed Erase Item not working properly on Ancient Scrolls ([#1363](https://github.com/FallingColors/HexMod/pull/1363)) @Robotgiggle
+- Fixed an incompatibility with Rechiseled that caused a kick on world load or recipe loading failure ([#1339](https://github.com/FallingColors/HexMod/pull/1339)) @SuperMartijn642
 
 ## `0.11.4` - 2026-08-26
 
