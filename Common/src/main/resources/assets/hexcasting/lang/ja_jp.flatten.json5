@@ -1758,7 +1758,7 @@
         "potion/levitation": "$(thing)浮遊/$を付与する。基本対価は5秒ごとに1個の$(l:items/amethyst)$(item)アメジストダスト/$。",
         "potion/wither": "$(thing)衰弱/$を付与する。基本対価は1秒ごとに1個の$(l:items/amethyst)$(item)アメジストダスト/$。",
         "potion/poison": "$(thing)毒/$を付与する。基本対価は3秒ごとに1個の$(l:items/amethyst)$(item)アメジストダスト/$。",
-        "potion/slowness": "$(thing)移動速度低下/$を付与する。基本対価は5秒ごとに1個の$(l:items/amethyst)$(item)アメジストダスト/$。",
+        "potion/slowness": "$(thing)移動速度低下/$を付与する。基本対価は3秒ごとに1個の$(l:items/amethyst)$(item)アメジストダスト/$。",
       },
       hexcasting_spell: {
         basics: "これら3つのスペルはそれぞれ$(l:items/hexcasting)$(hex)呪紋$(thing)を発動するアイテム/$を作成する。$(br)これらはすべて空のアイテムをオフハンドに持つ必要があり、発動させるイオタ(通常はパターン)のリストと、アイテムのバッテリーを形成するためのドロップされた$(l:items/amethyst)$(item)アメジスト/$のスタックを表すエンティティの2つが必要である。$(br2)詳細は$(l:items/hexcasting)この項目/$を参照。",

@@ -1717,7 +1717,7 @@
         "potion/levitation": "$(thing)공중 부양/$을 부여한다. 기본 비용은 5초마다 $(l:items/amethyst)$(item)자수정 가루/$ 하나.",
         "potion/wither": "$(thing)시듦/$을 부여한다. 기본 비용은 초당 $(l:items/amethyst)$(item)자수정 가루/$ 하나.",
         "potion/poison": "$(thing)독/$을 부여한다. 기본 비용은 3초마다 $(l:items/amethyst)$(item)자수정 가루/$ 하나.",
-        "potion/slowness": "$(thing)감속/$을 부여한다. 기본 비용은 5초마다 $(l:items/amethyst)$(item)자수정 가루/$ 하나.",
+        "potion/slowness": "$(thing)감속/$을 부여한다. 기본 비용은 3초마다 $(l:items/amethyst)$(item)자수정 가루/$ 하나.",
       },
       hexcasting_spell: {
         basics: "이 세 주문은 각각 $(l:items/hexcasting)$(thing)$(hex)주문문양/$을 시전하는 아이템/$을 만든다.$(br)모두 빈 아이템을 보조 손에 들고 있어야 하며, 두 가지가 필요하다. 시전할 패턴 목록과, 아이템의 배터리를 형성할 떨어진 $(l:items/amethyst)$(item)자수정/$ 더미를 나타내는 엔티티다.$(br2)자세한 내용은 $(l:items/hexcasting)이 항목/$을 보라.",

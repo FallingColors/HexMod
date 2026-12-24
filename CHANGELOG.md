@@ -36,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Fixed Erase Item not working properly on Ancient Scrolls ([#1363](https://github.com/FallingColors/HexMod/pull/1363)) @Robotgiggle
 - Fixed an incompatibility with Rechiseled that caused a kick on world load or recipe loading failure ([#1339](https://github.com/FallingColors/HexMod/pull/1339)) @SuperMartijn642
 - Fixed the maximum number of iotas that can fit on the stack being 1022 rather than the intended 1024 ([#1372](https://github.com/FallingColors/HexMod/pull/1372)) @Robotgiggle
+- Fixed the guidebook listing the wrong cost for Green Sun's Nadir, and other minor documentation issues ([#1378](https://github.com/FallingColors/HexMod/pull/1378)) @Robotgiggle
 
 ## `0.11.4` - 2026-08-26
 

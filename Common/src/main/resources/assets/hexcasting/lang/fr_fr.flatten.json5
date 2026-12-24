@@ -1427,7 +1427,7 @@
         "potion/weakness": "Inflige $(thing)faiblesse/$. Le coût de base est d'une $(l:items/amethyst)$(item)Poussière d'améthyste/$ pour 10 secondes.",
         "potion/levitation": "Inflige $(thing)lévitation/$. Le coût de base est d'une $(l:items/amethyst)$(item)Poussière d'améthyste/$ pour 5 secondes.",
         "potion/poison": "Inflige $(thing)poison/$. Le coût de base est d'une $(l:items/amethyst)$(item)Poussière d'améthyste/$ pour 3 secondes.",
-        "potion/slowness": "Inflige $(thing)lenteur/$. Le coût de base est d'une $(l:items/amethyst)$(item)Poussière d'améthyste/$ pour 5 secondes.",
+        "potion/slowness": "Inflige $(thing)lenteur/$. Le coût de base est d'une $(l:items/amethyst)$(item)Poussière d'améthyste/$ pour 3 secondes.",
         "1": "Cette famille de Sorts confère des effets de potion positifs sur une Entité. Ils prennent une Entité comme cible, et un ou deux Nombres, le premier représentant la durée et le second, s'il existe, représente son efficacité (en commençant par 1).$(br2)Ils ont chacun un \"coût de base\" ; le coût réel est égal au coût de base, multiplié par l'efficacité au carré.",
         "2": "Si l'on en croit certaines légendes, ces Sorts et leurs soeurs, les $(l:patterns/great_spells/zeniths)$(action)Zéniths/$, étaient \"[...] inspiré par un monde proche du nôtre, dans lequel de puissants sorciers tireraient leur magie de la terre et se défieraient dans des combats à mort. Malheureusement, nous avons beaucoup perdu dans la traduction...\"$(br2)Peut-être est-ce là la raison de leurs noms si étranges.",
       },
