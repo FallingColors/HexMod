@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Added the `requires_enlightenment_in_parens` tag for patterns that should mishap without enlightenment even while parenthesized ([#1290](https://github.com/FallingColors/HexMod/pull/1290)) @Robotgiggle
+- Added a config option to control the maximum number of iotas that can fit on the stack at once ([#1372](https://github.com/FallingColors/HexMod/pull/1372)) @Robotgiggle
 
 ### Changed
 
@@ -32,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Fixed an exploit that let you read the pattern from a for-sale Ancient Scroll without buying it ([#1363](https://github.com/FallingColors/HexMod/pull/1363)) @Robotgiggle
 - Fixed Erase Item not working properly on Ancient Scrolls ([#1363](https://github.com/FallingColors/HexMod/pull/1363)) @Robotgiggle
 - Fixed an incompatibility with Rechiseled that caused a kick on world load or recipe loading failure ([#1339](https://github.com/FallingColors/HexMod/pull/1339)) @SuperMartijn642
+- Fixed the maximum number of iotas that can fit on the stack being 1022 rather than the intended 1024 ([#1372](https://github.com/FallingColors/HexMod/pull/1372)) @Robotgiggle
 
 ## `0.11.4` - 2026-08-26
 
