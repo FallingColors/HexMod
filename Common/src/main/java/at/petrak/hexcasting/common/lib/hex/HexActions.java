@@ -335,7 +335,7 @@ public class HexActions {
     ));
     public static final Holder<ActionRegistryEntry> POTION$HASTE = REGISTRAR.registerHolder("potion/haste", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("qaawawaeqqqdd", HexDir.SOUTH_EAST), new OpPotionEffect(MobEffects.DIG_SPEED,
-        MediaConstants.DUST_UNIT / 3, true)
+        MediaConstants.DUST_UNIT / 5, true)
     ));
     public static final Holder<ActionRegistryEntry> POTION$STRENGTH = REGISTRAR.registerHolder("potion/strength", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("aawawaeqqqqdd", HexDir.EAST), new OpPotionEffect(MobEffects.DAMAGE_BOOST,
