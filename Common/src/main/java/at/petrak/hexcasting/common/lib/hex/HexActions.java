@@ -302,44 +302,44 @@ public class HexActions {
 
     public static final Holder<ActionRegistryEntry> POTION$WEAKNESS = REGISTRAR.registerHolder("potion/weakness", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("qqqqqaqwawaw", HexDir.NORTH_WEST), new OpPotionEffect(MobEffects.WEAKNESS,
-        MediaConstants.DUST_UNIT / 10, true, false)
+        MediaConstants.DUST_UNIT / 10, true)
     ));
     public static final Holder<ActionRegistryEntry> POTION$LEVITATION = REGISTRAR.registerHolder("potion/levitation", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("qqqqqawwawawd", HexDir.WEST), new OpPotionEffect(MobEffects.LEVITATION,
-        MediaConstants.DUST_UNIT / 5, false, false)
+        MediaConstants.DUST_UNIT / 5, false)
     ));
     public static final Holder<ActionRegistryEntry> POTION$WITHER = REGISTRAR.registerHolder("potion/wither", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("qqqqqaewawawe", HexDir.SOUTH_WEST), new OpPotionEffect(MobEffects.WITHER,
-        MediaConstants.DUST_UNIT, true, false)
+        MediaConstants.DUST_UNIT, true)
     ));
     public static final Holder<ActionRegistryEntry> POTION$POISON = REGISTRAR.registerHolder("potion/poison", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("qqqqqadwawaww", HexDir.SOUTH_EAST), new OpPotionEffect(MobEffects.POISON,
-        MediaConstants.DUST_UNIT / 3, true, false)
+        MediaConstants.DUST_UNIT / 3, true)
     ));
     public static final Holder<ActionRegistryEntry> POTION$SLOWNESS = REGISTRAR.registerHolder("potion/slowness", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("qqqqqadwawaw", HexDir.SOUTH_EAST), new OpPotionEffect(MobEffects.MOVEMENT_SLOWDOWN,
-        MediaConstants.DUST_UNIT / 3, true, false)
+        MediaConstants.DUST_UNIT / 3, true)
     ));
 
     public static final Holder<ActionRegistryEntry> POTION$REGENERATION = REGISTRAR.registerHolder("potion/regeneration", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("qqqqaawawaedd", HexDir.NORTH_WEST), new OpPotionEffect(MobEffects.REGENERATION,
-        MediaConstants.DUST_UNIT, true, true)
+        MediaConstants.DUST_UNIT, true)
     ));
     public static final Holder<ActionRegistryEntry> POTION$NIGHT_VISION = REGISTRAR.registerHolder("potion/night_vision", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("qqqaawawaeqdd", HexDir.WEST), new OpPotionEffect(MobEffects.NIGHT_VISION,
-        MediaConstants.DUST_UNIT / 5, false, true)
+        MediaConstants.DUST_UNIT / 5, false)
     ));
     public static final Holder<ActionRegistryEntry> POTION$ABSORPTION = REGISTRAR.registerHolder("potion/absorption", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("qqaawawaeqqdd", HexDir.SOUTH_WEST), new OpPotionEffect(MobEffects.ABSORPTION,
-        MediaConstants.DUST_UNIT, true, true)
+        MediaConstants.DUST_UNIT, true)
     ));
     public static final Holder<ActionRegistryEntry> POTION$HASTE = REGISTRAR.registerHolder("potion/haste", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("qaawawaeqqqdd", HexDir.SOUTH_EAST), new OpPotionEffect(MobEffects.DIG_SPEED,
-        MediaConstants.DUST_UNIT / 3, true, true)
+        MediaConstants.DUST_UNIT / 3, true)
     ));
     public static final Holder<ActionRegistryEntry> POTION$STRENGTH = REGISTRAR.registerHolder("potion/strength", () -> new ActionRegistryEntry(
         HexPattern.fromAngleString("aawawaeqqqqdd", HexDir.EAST), new OpPotionEffect(MobEffects.DAMAGE_BOOST,
-        MediaConstants.DUST_UNIT / 3, true, true)
+        MediaConstants.DUST_UNIT / 3, true)
     ));
 
     public static final Holder<ActionRegistryEntry> FLIGHT$RANGE = REGISTRAR.registerHolder("flight/range", () ->

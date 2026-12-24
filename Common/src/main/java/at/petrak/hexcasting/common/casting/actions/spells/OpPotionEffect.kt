@@ -12,8 +12,7 @@ import net.minecraft.world.entity.LivingEntity
 class OpPotionEffect(
     val effect: Holder<MobEffect>,
     val baseCost: Long,
-    val allowPotency: Boolean,
-    val potencyCubic: Boolean,
+    val allowPotency: Boolean
 ) : SpellAction {
     override val argc: Int
         get() = if (this.allowPotency) 3 else 2
@@ -29,12 +28,7 @@ class OpPotionEffect(
         else 1.0
         env.assertEntityInRange(target)
 
-
-        val cost = this.baseCost * duration * if (potencyCubic) {
-            potency * potency * potency
-        } else {
-            potency * potency
-        }
+        val cost = this.baseCost * duration * potency * potency
         return SpellAction.Result(
             Spell(effect, target, duration, potency),
             cost.toNonZeroLong(),
