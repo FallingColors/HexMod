@@ -81,6 +81,13 @@ public abstract class IotaType<T extends Iota> {
         return out;
     }
 
+    /**
+     * Scans through an iterable of iotas and returns whether their total size exceeds the config-defined stack size limit.
+     * Automatically returns true if it encounters an iota whose stated depth value exceeds 256, regardless of actual size.
+     * Note that this does *not* scan recursively - it's up to each iota in the iterable to account for any sub-iotas when
+     * reporting its own size and depth.
+     * @see Iota#size()
+     */
     public static boolean isTooLargeToSerialize(Iterable<Iota> examinee) {
         int totalSize = 0;
         for (Iota iota : examinee) {
