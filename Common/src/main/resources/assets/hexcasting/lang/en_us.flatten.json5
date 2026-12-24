@@ -26,13 +26,13 @@
     
     scroll_small: {
       "": "Small Scroll",
-      of: "How did you get this item of %s",
+      of: "Ancient Scroll of %s",
       empty: "Empty Small Scroll",
     },
     
     scroll_medium: {
       "": "Medium Scroll",
-      of: "How did you get this item of %s",
+      of: "Ancient Scroll of %s",
       empty: "Empty Medium Scroll",
     },
     
@@ -387,6 +387,10 @@
           "": "Max Action Count",
           "@Tooltip": "The maximum number of actions that can be executed in one tick, to avoid hanging the server.",
         },
+        maxStackSize: {
+          "": "Max Stack Size",
+          "@Tooltip": "The maximum number of iotas that can exist on the stack at once. Note that list iotas count as all their contents plus one.",
+        },
         maxSpellCircleLength: {
           "": "Max Spell Circle Length",
           "@Tooltip": "The maximum number of slates in a spell circle",
@@ -649,6 +653,7 @@
         min_level: "Level %s or higher",
         level: "Level %s",
         product: "Mindless Body",
+        recipe_hidden: "Not yet comprehensible...",
       },
       
       media: "%d dust",
