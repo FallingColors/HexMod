@@ -12,8 +12,7 @@ import net.minecraft.world.entity.LivingEntity
 class OpPotionEffect(
     val effect: Holder<MobEffect>,
     val baseCost: Long,
-    val allowPotency: Boolean,
-    val potencyCubic: Boolean,
+    val allowPotency: Boolean
 ) : SpellAction {
     override val argc: Int
         get() = if (this.allowPotency) 3 else 2
@@ -23,32 +22,24 @@ class OpPotionEffect(
             env: CastingEnvironment
     ): SpellAction.Result {
         val target = args.getLivingEntityButNotArmorStand(env.world, 0, argc)
-        val duration = args.getPositiveDouble(1, argc)
+        val duration = args.getPositiveInt(1, argc)
         val potency = if (this.allowPotency)
-            args.getDoubleBetween(2, 1.0, 127.0, argc)
-        else 1.0
+            args.getIntBetween(2, 1, 127, argc)
+        else 1
         env.assertEntityInRange(target)
 
-
-        val cost = this.baseCost * duration * if (potencyCubic) {
-            potency * potency * potency
-        } else {
-            potency * potency
-        }
         return SpellAction.Result(
             Spell(effect, target, duration, potency),
-            cost.toNonZeroLong(),
+            this.baseCost * duration * potency * potency,
             listOf(ParticleSpray.cloud(target.position().add(0.0, target.eyeHeight / 2.0, 0.0), 1.0))
         )
     }
 
-    private class Spell(val effect: Holder<MobEffect>, val target: LivingEntity, val duration: Double, val potency: Double) :
+    private class Spell(val effect: Holder<MobEffect>, val target: LivingEntity, val duration: Int, val potency: Int) :
         RenderedSpell {
         override fun cast(env: CastingEnvironment) {
-            if (duration >= 1.0 / 20.0) {
-                val effectInst = MobEffectInstance(effect, (duration * 20).toInt(), potency.toInt() - 1)
-                target.addEffect(effectInst)
-            }
+            val effectInst = MobEffectInstance(effect, duration * 20, potency - 1)
+            target.addEffect(effectInst)
         }
     }
 }
