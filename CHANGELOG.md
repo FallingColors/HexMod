@@ -23,7 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - The pattern itself is now a special handler with a variable tail length
   - The tail length determines how many extra iotas from the original stack are included in each iteration's stack
   - Iotas included via the above process are now popped from the original stack
-- Rebalanced various aspects of the Zenith/Nadir cost calculation ([#____]()) @Robotgiggle
+- Rebalanced various aspects of the Zenith/Nadir cost calculation ([#1379](https://github.com/FallingColors/HexMod/pull/1379)) @Robotgiggle
   - The cost of Zenith spells now scales with the square of the potency rather than the cube
   - Both the Zeniths and the Nadirs now only accept integer values for potency and duration
   - The base costs of Black Sun's Zenith and Red Sun's Zenith have been reduced
