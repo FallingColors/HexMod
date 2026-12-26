@@ -1924,7 +1924,7 @@
       whats_a_hex: {
         "1": "概念上は、$(hex)呪紋/$とは$(l:casting/101)六角術の基礎/$で述べたとおり、通常は1つ以上のスペルで世界に何らかの効果を行使することを目的として行われる、一連のアクションである。$(br2)この$(hex)呪紋/$の発想は、その場限りの術としては申し分ないが、後世のために(もしくは単に自分で再利用するために)自分の成果を記録したければ、もう少し実体のあるものが必要になるだろう。",
         "2": "一般的に、これは$(l:patterns/patterns_as_iotas)エスケープパターン/$に記載した手法によって作成された、パターンイオタのリストの形式をとる。$(hex)呪紋/$をこの方法でスタックに置くと、$(l:patterns/meta#hexcasting:eval)ヘルメスの仕掛/$のようなメタ評価パターンを用いて発動させたり、$(l:items/hexcasting)魔術用具/$に注入して簡単に再利用したりできる。$(br2)このリストは他のリストイオタと何ら変わりはなく、操作したり、$(l:items/thought_knot)恒久的な/$$(l:items/focus)場所/$に保存したり、他の$(hex)呪紋/$に組み込むこともできる。",
-        "3": "パターンイオタのみで構成されている必要がないことも重要だ。別の型のイオタを$(hex)呪紋/$に加えると通常はうまくいかないが、$(l:patterns/patterns_as_iotas#iota_embedding)ある手法/$でそれを安全に可能にできる。さらに、一部の$(l:patterns/meta#hexcasting:eval/cc)特殊なイオタ/$はパターンと同様に直接評価できる。$(br2)これを念頭に置けば、理論上は$(o)あらゆる/$イオタのリストを$(hex)呪紋/$にできる。無事に発動できさえすれば良いのだ。",
+        "3": "パターンイオタのみで構成されている必要がないことも重要だ。別の型のイオタを$(hex)呪紋/$に加えると通常はうまくいかないが、$(l:patterns/advanced_escaping#iota_embedding)ある手法/$でそれを安全に可能にできる。さらに、一部の$(l:patterns/meta#hexcasting:eval/cc)特殊なイオタ/$はパターンと同様に直接評価できる。$(br2)これを念頭に置けば、理論上は$(o)あらゆる/$イオタのリストを$(hex)呪紋/$にできる。無事に発動できさえすれば良いのだ。",
       },
       types: {
         type_equals: "指定されたイオタを比較して等しい型であるかどうかをスタックに追加する。",
@@ -1944,7 +1944,7 @@
       },
       advanced_escaping: {
         "1": "$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$と$(l:patterns/patterns_as_iotas#hexcasting:close_paren)$(action)回想/$は非常に便利だが、複雑な$(hex)呪紋/$を構築するには、より高度な技術が必要になる場合がある。$(br2)この章には、そのような技術について記載する。$(l:patterns/advanced_escaping#hexcasting:read_into_parens)$(action)間投/$で作成中のリストに直接イオタを挿入でき、$(l:patterns/advanced_escaping#hexcasting:open_n_parens)$(action)瞑想/$と$(l:patterns/advanced_escaping#hexcasting:close_all_parens)$(action)想起/$でリスト作成プロセスを、入れ子の任意の深さで開始および終了できる。",
-        read_into_parens: "$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$中にのみ動作する。オフハンドからイオタを読み込み、作成中のリストに追加する。イオタがパターン以外の場合は、リスト実行時の変事を回避するために$(l:patterns/patterns_as_iotas#iota_embedding)$(action)対策を講じる/$必要があるだろう。",
+        read_into_parens: "$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$中にのみ動作する。オフハンドからイオタを読み込み、作成中のリストに追加する。イオタがパターン以外の場合は、リスト実行時の変事を回避するために$(l:patterns/advanced_escaping#iota_embedding)$(action)対策を講じる/$必要があるだろう。",
         open_n_parens: "数値をスタックから削除し、その数の$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$を描いたように動作する。$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$中は通常のパターンとして扱われるため、これを入れ子にすると、追加の$(l:patterns/patterns_as_iotas#hexcasting:close_paren)$(action)回想/$を描くには$(l:patterns/patterns_as_iotas#hexcasting:escape)$(action)技/$が必要になるだろう。",
         close_all_parens: "$(l:patterns/patterns_as_iotas#hexcasting:close_paren)$(action)回想/$のように動作するが、$(italic)すべての/$開いている$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$を一度に閉じる。閉じられた層の数と、保存されたパターンのリストがスタックに追加される。",
       },
