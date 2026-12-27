@@ -1695,7 +1695,7 @@
       },
       meta: {
         "eval.1": "移除栈顶的可运行 iota（通常是图案或$(l:casting/whats_a_hex)整条$(hex)咒术/$），然后就像我用$(l:items/staff)$(item)法杖/$绘制施法一样运行。",
-        "eval.2": "若与$(l:items/focus)$(item)核心/$同时使用，它将提供极为强大的操控能力。据我找到的一张晦涩卷轴所称，它还将自然的咒法体系变为了一个“图灵完备”的系统。$(br2)需注意，此时$(hex)咒术/$中的非图案 iota 会招致事故，除非预先进行$(l:patterns/patterns_as_iotas)$(action)转义/$。此外，由于这些图案产生的能量缺乏我的引导，$(o)任何/$失误都会导致$(hex)咒术/$的后续操作立即瓦解。",
+        "eval.2": "若与$(l:items/focus)$(item)核心/$同时使用，它将提供极为强大的操控能力。据我找到的一张晦涩卷轴所称，它还将自然的咒法体系变为了一个“图灵完备”的系统。$(br2)需注意，此时$(hex)咒术/$中的非图案 iota 会招致事故，除非预先进行$(l:patterns/advanced_escaping#iota_embedding)转义/$。此外，由于这些图案产生的能量缺乏我的引导，$(o)任何/$失误都会导致$(hex)咒术/$的后续操作立即瓦解。",
         "for_each.1": "移除栈中的可运行 iota 和一个列表，然后对列表中的每个元素运行所给的可运行 iota。",
         "for_each.2": "更确切地说，对于列表中的每个元素，它将：$(li)创建一个新栈，其中包括当前栈中的所有元素和后一列表中的一个元素。$(li)施放可运行 iota。$(li)将该栈中剩余的所有元素存进一个列表。$(br)在所有元素都运行一遍后，将该列表压入原本的栈中。$(br2)也难怪精通此操作的人都疯了。",
         "halt.1": "这个图案将强制停止$(hex)咒术/$的施放。它独自出现可能没什么用，我只要不绘制图案或是放下法杖就行了。",
@@ -1916,7 +1916,7 @@
       whats_a_hex: {
         "1": "从概念上看，$(hex)咒术/$和$(l:casting/101)咒法学 101/$ 里描述的完全一致：一系列操作，通常以在世界中产生特定效果为执行目的，并会通过法术实现这一需求。$(br2)对于随写随用的$(hex)咒术/$而言，这么想没有问题；但要是希望为后人留下记录和参考（或者只是方便我自己使用），或许就需要再具体一点的概念了。",
         "2": "通常来说，$(hex)咒术/$是一个图案 iota 列表，和在$(l:patterns/patterns_as_iotas)图案转义/$中提及的一致。而将这种形式的$(hex)咒术/$入栈后，即可用$(l:patterns/meta#hexcasting:eval)赫尔墨斯之策略/$等元运行图案施放，或灌注到$(l:items/hexcasting)施法物品/$中以供后用。$(br2)这个列表和其他的列表 iota 没有本质区别——我可以操作列表本身，或将其保存到$(l:items/thought_knot)永久性/$$(l:items/focus)存储位置/$，甚至可以再嵌入到其他$(hex)咒术/$中去。",
-        "3": "需注意，这类列表不需要全由图案组成。虽然直接插入非图案 iota 通常会导致$(hex)咒术/$无法正常运作，但也有$(l:patterns/patterns_as_iotas#iota_embedding)相应的操作/$能规避麻烦。而且，部分$(l:patterns/meta#hexcasting:eval/cc)特殊 iota/$ 可以直接和图案一样运行。$(br2)清楚这一点后，其实$(o)所有/$列表都可以是$(hex)咒术/$——唯一的要求就是能成功施放。",
+        "3": "需注意，这类列表不需要全由图案组成。虽然直接插入非图案 iota 通常会导致$(hex)咒术/$无法正常运作，但也有$(l:patterns/advanced_escaping#iota_embedding)相应的操作/$能规避麻烦。而且，部分$(l:patterns/meta#hexcasting:eval/cc)特殊 iota/$ 可以直接和图案一样运行。$(br2)清楚这一点后，其实$(o)所有/$列表都可以是$(hex)咒术/$——唯一的要求就是能成功施放。",
       },
       types: {
         type_equals: "比较所给 iota，判断它们是否类型相同。",
@@ -1936,7 +1936,7 @@
       },
       advanced_escaping: {
         "1": "$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$和$(l:patterns/patterns_as_iotas#hexcasting:close_paren)$(action)反思/$很有用，但复杂的$(hex)咒术/$可能会需要更高阶的操作。$(br2)本节介绍的就是这种高阶操作：$(l:patterns/advanced_escaping#hexcasting:read_into_parens)$(action)插嵌/$可以直接向运行中的列表插入 iota，$(l:patterns/advanced_escaping#hexcasting:open_n_parens)$(action)冥想/$和$(l:patterns/advanced_escaping#hexcasting:close_all_parens)$(action)回想/$则可分别开始和结束任意嵌套深度的列表创建。",
-        read_into_parens: "只在$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$时可用。从我的副手读取 iota，将其插入正在运行的列表。非图案 iota 可能需要$(l:patterns/patterns_as_iotas#iota_embedding)$(action)特殊措施/$才能在执行列表时规避事故。",
+        read_into_parens: "只在$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$时可用。从我的副手读取 iota，将其插入正在运行的列表。非图案 iota 可能需要$(l:patterns/advanced_escaping#iota_embedding)$(action)特殊措施/$才能在执行列表时规避事故。",
         open_n_parens: "移除栈顶数，并视为绘制了该数个$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$。在$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$时和普通图案表现一致，在多层嵌套中绘制额外的$(l:patterns/patterns_as_iotas#hexcasting:close_paren)$(action)反思/$可能会需要一定的$(l:patterns/patterns_as_iotas#hexcasting:escape)$(action)技巧/$。",
         close_all_parens: "和$(l:patterns/patterns_as_iotas#hexcasting:close_paren)$(action)反思/$一致，但会一次性关闭$(italic)所有/$$(l:patterns/patterns_as_iotas#hexcasting:open_paren)$(action)内省/$。执行后会向栈中加入退出的总层数和编写的整个列表。",
       },

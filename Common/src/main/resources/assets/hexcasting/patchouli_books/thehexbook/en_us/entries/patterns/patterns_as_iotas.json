@@ -51,16 +51,7 @@
     {
       "type": "patchouli:text",
       "title": "hexcasting.page.patterns_as_iotas.further_notes.title",
-      "text": "hexcasting.page.patterns_as_iotas.further_notes.1"
-    },
-    {
-      "type": "patchouli:text",
-      "anchor": "iota_embedding",
-      "text": "hexcasting.page.patterns_as_iotas.further_notes.2"
-    },
-    {
-      "type": "patchouli:text",
-      "text": "hexcasting.page.patterns_as_iotas.further_notes.3"
+      "text": "hexcasting.page.patterns_as_iotas.further_notes"
     }
   ]
 }
