@@ -87,7 +87,7 @@ public abstract class Iota implements IotaVisitable<Iota> {
 
     @Override
     public Iota visit(UnaryOperator<Iota> visitor) {
-        return visitor.apply(this).visit(visitor);
+        return visitor.apply(this).visitChildren(visitor);
     }
 
     @Override
