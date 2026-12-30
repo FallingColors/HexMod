@@ -56,14 +56,10 @@ public class ContinuationIota extends Iota {
 
     @Override
     public int size() {
-        var continuation = this.getContinuation();
         var size = 0;
-        while (continuation instanceof SpellContinuation.NotDone notDone) {
-            size += 1;
-            size += notDone.component1().size();
-            continuation = notDone.component2();
+        for (SpellContinuation.NotDone node : this.getContinuation()) {
+            size += node.getFrame().size();
         }
-
         return Math.max(size, 1);
     }
 
