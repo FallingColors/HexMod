@@ -24,10 +24,23 @@ import java.util.List;
 public class ContinuationIota extends Iota {
     public static final Component DISPLAY = Component.translatable("hexcasting.tooltip.jump_iota").withStyle(ChatFormatting.RED);
     private SpellContinuation value;
+    private final int size;
+    private final int depth;
 
     public ContinuationIota(SpellContinuation cont) {
         super(() -> HexIotaTypes.CONTINUATION.get());
         this.value = cont;
+
+        var totalSize = 1;
+        var maxChildDepth = 0;
+        for (SpellContinuation.NotDone node : cont) {
+            var frame = node.getFrame();
+            totalSize += frame.size();
+            maxChildDepth = Math.max(maxChildDepth, frame.depth());
+        }
+
+        this.size = totalSize;
+        this.depth = maxChildDepth;
     }
 
     public SpellContinuation getContinuation() {
@@ -56,11 +69,12 @@ public class ContinuationIota extends Iota {
 
     @Override
     public int size() {
-        var size = 0;
-        for (SpellContinuation.NotDone node : this.getContinuation()) {
-            size += node.getFrame().size();
-        }
-        return Math.max(size, 1);
+        return size;
+    }
+
+    @Override
+    public int depth() {
+        return depth;
     }
 
     @Override
