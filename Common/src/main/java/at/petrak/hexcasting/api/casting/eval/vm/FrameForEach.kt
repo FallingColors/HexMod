@@ -7,6 +7,7 @@ import at.petrak.hexcasting.api.casting.iota.IotaType
 import at.petrak.hexcasting.api.casting.iota.ListIota
 import at.petrak.hexcasting.api.utils.TreeList
 import at.petrak.hexcasting.common.lib.hex.HexEvalSounds
+import com.google.common.collect.Iterables
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.network.RegistryFriendlyByteBuf
@@ -70,7 +71,22 @@ data class FrameForEach(
         )
     }
 
-    override fun size() = data.size + code.size + acc.size + contextStack.size + stashedStack.size
+    private var cachedSize = -1
+    private var cachedDepth = -1
+
+    override fun size(): Int {
+        if (cachedSize == -1) recalcSize(this::cachedSize::set, this::cachedDepth::set)
+        return cachedSize
+    }
+
+    override fun depth(): Int {
+        if (cachedDepth == -1) recalcSize(this::cachedSize::set, this::cachedDepth::set)
+        return cachedDepth
+    }
+
+    override fun subIotas(): Iterable<Iota> {
+        return Iterables.concat(data, code, acc, contextStack, stashedStack)
+    }
 
     override val type: ContinuationFrame.Type<*> = TYPE
 

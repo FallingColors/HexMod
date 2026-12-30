@@ -7,6 +7,7 @@ import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.common.lib.hex.HexEvalSounds;
 import at.petrak.hexcasting.common.lib.hex.HexIotaTypes;
+import com.google.common.collect.Iterables;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -21,13 +22,14 @@ import java.util.List;
 /**
  * An iota storing a continuation (in essence an execution state).
  */
-public class ContinuationIota extends Iota {
+public class ContinuationIota extends CollectionIota {
     public static final Component DISPLAY = Component.translatable("hexcasting.tooltip.jump_iota").withStyle(ChatFormatting.RED);
-    private SpellContinuation value;
+    private final SpellContinuation value;
 
     public ContinuationIota(SpellContinuation cont) {
         super(() -> HexIotaTypes.CONTINUATION.get());
         this.value = cont;
+        initSize();
     }
 
     public SpellContinuation getContinuation() {
@@ -55,16 +57,9 @@ public class ContinuationIota extends Iota {
     }
 
     @Override
-    public int size() {
-        var continuation = this.getContinuation();
-        var size = 0;
-        while (continuation instanceof SpellContinuation.NotDone notDone) {
-            size += 1;
-            size += notDone.component1().size();
-            continuation = notDone.component2();
-        }
-
-        return Math.min(size, 1);
+    public @NotNull Iterable<Iota> subIotas() {
+        var subIotasIterables = Iterables.transform(value, node -> node.getFrame().subIotas());
+        return Iterables.concat(subIotasIterables); // Iterable<Iterable> -> Iterable..Iterable..Iterable
     }
 
     @Override

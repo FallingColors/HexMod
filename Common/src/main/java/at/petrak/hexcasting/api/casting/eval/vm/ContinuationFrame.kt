@@ -1,5 +1,6 @@
 package at.petrak.hexcasting.api.casting.eval.vm
 
+import at.petrak.hexcasting.api.casting.IotaVisitable
 import at.petrak.hexcasting.api.casting.eval.CastResult
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.utils.TreeList
@@ -29,7 +30,7 @@ import net.minecraft.server.level.ServerLevel
  * Once the stack of frames is empty, there are no more computations to run, so we're done.
  *
  */
-interface ContinuationFrame {
+interface ContinuationFrame: IotaVisitable<ContinuationFrame> {
     /**
      * Step the evaluation forward once.
      * For Evaluate, this consumes one pattern; for ForEach this queues the next iteration of the outer loop.
@@ -44,11 +45,6 @@ interface ContinuationFrame {
      */
     fun breakDownwards(stack: TreeList<Iota>): Pair<Boolean, TreeList<Iota>>
 
-    /**
-     * Return the number of iotas contained inside this frame, used for determining whether it is valid to serialise.
-     */
-    fun size(): Int
-
     val type: Type<*>
 
     interface Type<U : ContinuationFrame> {
@@ -56,7 +52,7 @@ interface ContinuationFrame {
         fun codec(): MapCodec<U>
 
         fun streamCodec(): StreamCodec<RegistryFriendlyByteBuf, U>
-        
+
         companion object {
             //TODO if doesn't exist use `FrameEvaluate(SpellList.LList(0, listOf()), false)` as default value
             @JvmStatic

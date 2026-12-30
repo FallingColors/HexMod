@@ -14,6 +14,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.server.level.ServerLevel
+import kotlin.math.max
 
 /**
  * A list of patterns to be evaluated in sequence.
@@ -49,7 +50,21 @@ data class FrameEvaluate(val list: TreeList<Iota>, val isMetacasting: Boolean) :
         }
     }
 
-    override fun size() = list.size
+    private var cachedSize = -1
+    private var cachedDepth = -1
+
+    override fun size() : Int {
+        if (cachedSize == -1) recalcSize(this::cachedSize::set, this::cachedDepth::set)
+        return cachedSize
+    }
+    override fun depth() : Int {
+        if (cachedDepth == -1) recalcSize(this::cachedSize::set, this::cachedDepth::set)
+        return cachedDepth
+    }
+
+    override fun subIotas(): Iterable<Iota?> {
+        return list
+    }
 
     override val type: ContinuationFrame.Type<*> = TYPE
 

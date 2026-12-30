@@ -1,7 +1,6 @@
 package at.petrak.hexcasting.api.casting.iota;
 
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
-import at.petrak.hexcasting.api.mod.HexConfig;
 import at.petrak.hexcasting.api.utils.TreeList;
 import at.petrak.hexcasting.common.lib.hex.HexIotaTypes;
 import com.mojang.serialization.MapCodec;
@@ -17,27 +16,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
-import static java.lang.Math.max;
-
 /**
  * This is a <i>wrapper</i> for {@link TreeList} of {@link Iota}.
  */
-public class ListIota extends Iota {
+public class ListIota extends CollectionIota {
     private final TreeList<Iota> list;
-    private final int depth;
-    private final int size;
 
     public ListIota(@NotNull TreeList<Iota> list) {
         super(HexIotaTypes.LIST::get);
         this.list = list;
-        int maxChildDepth = 0;
-        int totalSize = 1;
-        for (Iota iota : list) {
-            totalSize += iota.size();
-            maxChildDepth = max(maxChildDepth, iota.depth());
-        }
-        depth = maxChildDepth + 1;
-        size = totalSize;
+        initSize();
     }
 
     public ListIota(@NotNull List<Iota> list) {
@@ -82,12 +70,12 @@ public class ListIota extends Iota {
     }
 
     @Override
-    public @Nullable Iterable<Iota> subIotas() {
+    public @NotNull Iterable<Iota> subIotas() {
         return this.getList();
     }
 
     @Override
-    protected Iota visitChildren(UnaryOperator<Iota> visitor) {
+    public Iota visitChildren(UnaryOperator<Iota> visitor) {
         var out = new ArrayList<Iota>();
         boolean conserve = true;
         for (Iota orig : getList()) {
@@ -96,16 +84,6 @@ public class ListIota extends Iota {
             out.add(replacement);
         }
         return conserve ? this : new ListIota(out);
-    }
-
-    @Override
-    public int size() {
-        return size;
-    }
-
-    @Override
-    public int depth() {
-        return depth;
     }
 
     @Override
