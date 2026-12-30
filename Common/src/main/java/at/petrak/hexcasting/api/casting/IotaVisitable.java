@@ -5,6 +5,7 @@ import at.petrak.hexcasting.api.casting.iota.Iota;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.function.IntConsumer;
 import java.util.function.UnaryOperator;
 
 public interface IotaVisitable<T extends IotaVisitable<T>> {
@@ -49,5 +50,22 @@ public interface IotaVisitable<T extends IotaVisitable<T>> {
 
     default int depth() {
         return 1;
+    }
+
+    /**
+     * This method calculates values of {@link IotaVisitable#size()} and {@link IotaVisitable#depth()} from {@link IotaVisitable#subIotas()}.<p>
+     * Results are supplied to {@linkplain IntConsumer} arguments, useful for passing private field setters.
+     * @param size cached size setter.
+     * @param depth cached depth setter.
+     */
+    default void recalcSize(IntConsumer size, IntConsumer depth) {
+        var totalSize = 1;
+        var maxChildDepth = 0;
+        for (Iota iota : this.subIotas()) {
+            totalSize += iota.size();
+            maxChildDepth = Math.max(maxChildDepth, iota.depth());
+        }
+        size.accept(totalSize);
+        depth.accept(maxChildDepth + 1);
     }
 }

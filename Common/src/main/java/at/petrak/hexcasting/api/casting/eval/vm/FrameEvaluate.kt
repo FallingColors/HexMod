@@ -50,20 +50,16 @@ data class FrameEvaluate(val list: TreeList<Iota>, val isMetacasting: Boolean) :
         }
     }
 
-    private val size : Int
-    private val depth : Int
-    override fun size() = size
-    override fun depth() = depth
+    private var cachedSize = -1
+    private var cachedDepth = -1
 
-    init {
-        var totalSize = 1
-        var maxChildDepth = 0
-        for (iota in list) {
-            totalSize += iota.size()
-            maxChildDepth = max(maxChildDepth, iota.depth())
-        }
-        size = totalSize
-        depth = maxChildDepth + 1
+    override fun size() : Int {
+        if (cachedSize == -1) recalcSize(this::cachedSize::set, this::cachedDepth::set)
+        return cachedSize
+    }
+    override fun depth() : Int {
+        if (cachedDepth == -1) recalcSize(this::cachedSize::set, this::cachedDepth::set)
+        return cachedDepth
     }
 
     override fun subIotas(): Iterable<Iota?> {
