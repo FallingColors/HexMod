@@ -51,7 +51,7 @@ sealed interface SpellContinuation : Iterable<NotDone> {
         return NotDoneIterator(this)
     }
 
-    fun size(): Int {
+    fun count(): Int {
         var size = 0
         for (node in this) size++
         return size
