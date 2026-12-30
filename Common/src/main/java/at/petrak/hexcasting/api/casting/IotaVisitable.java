@@ -2,6 +2,7 @@ package at.petrak.hexcasting.api.casting;
 
 import at.petrak.hexcasting.api.casting.iota.ContinuationIota;
 import at.petrak.hexcasting.api.casting.iota.Iota;
+import it.unimi.dsi.fastutil.ints.IntIntMutablePair;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -67,5 +68,15 @@ public interface IotaVisitable<T extends IotaVisitable<T>> {
         }
         size.accept(totalSize);
         depth.accept(maxChildDepth + 1);
+    }
+
+    /**
+     * {@link IotaVisitable#recalcSize(IntConsumer, IntConsumer)} with results packed into a pair of integers.
+     * @return {@code Pair.of(size, depth)}.
+     */
+    default IntIntMutablePair recalcSize() {
+        var result = new IntIntMutablePair(-1, -1);
+        recalcSize(result::left, result::right);
+        return result;
     }
 }

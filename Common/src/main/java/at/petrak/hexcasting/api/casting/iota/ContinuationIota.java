@@ -31,16 +31,10 @@ public class ContinuationIota extends Iota {
         super(() -> HexIotaTypes.CONTINUATION.get());
         this.value = cont;
 
-        var totalSize = 1;
-        var maxChildDepth = 0;
-        for (SpellContinuation.NotDone node : cont) {
-            var frame = node.getFrame();
-            totalSize += frame.size();
-            maxChildDepth = Math.max(maxChildDepth, frame.depth());
-        }
-
-        this.size = totalSize;
-        this.depth = maxChildDepth;
+        // No point in lazy evaluation if size is checked immediately after
+        var sizeAndDepth = recalcSize();
+        this.size = sizeAndDepth.secondInt();
+        this.depth = sizeAndDepth.secondInt();
     }
 
     public SpellContinuation getContinuation() {

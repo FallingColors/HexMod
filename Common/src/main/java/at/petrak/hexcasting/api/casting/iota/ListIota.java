@@ -30,14 +30,11 @@ public class ListIota extends Iota {
     public ListIota(@NotNull TreeList<Iota> list) {
         super(HexIotaTypes.LIST::get);
         this.list = list;
-        int maxChildDepth = 0;
-        int totalSize = 1;
-        for (Iota iota : list) {
-            totalSize += iota.size();
-            maxChildDepth = max(maxChildDepth, iota.depth());
-        }
-        depth = maxChildDepth + 1;
-        size = totalSize;
+
+        // No point in lazy evaluation if size is checked immediately after
+        var sizeAndDepth = recalcSize();
+        this.size = sizeAndDepth.secondInt();
+        this.depth = sizeAndDepth.secondInt();
     }
 
     public ListIota(@NotNull List<Iota> list) {
