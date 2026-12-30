@@ -22,20 +22,14 @@ import java.util.List;
 /**
  * An iota storing a continuation (in essence an execution state).
  */
-public class ContinuationIota extends Iota {
+public class ContinuationIota extends CollectionIota {
     public static final Component DISPLAY = Component.translatable("hexcasting.tooltip.jump_iota").withStyle(ChatFormatting.RED);
     private final SpellContinuation value;
-    private final int size;
-    private final int depth;
 
     public ContinuationIota(SpellContinuation cont) {
         super(() -> HexIotaTypes.CONTINUATION.get());
         this.value = cont;
-
-        // No point in lazy evaluation if size is checked immediately after
-        var sizeAndDepth = recalcSize();
-        this.size = sizeAndDepth.firstInt();
-        this.depth = sizeAndDepth.secondInt();
+        initSize();
     }
 
     public SpellContinuation getContinuation() {
@@ -60,16 +54,6 @@ public class ContinuationIota extends Iota {
     @Override
     public boolean executable() {
         return true;
-    }
-
-    @Override
-    public int size() {
-        return size;
-    }
-
-    @Override
-    public int depth() {
-        return depth;
     }
 
     @Override
