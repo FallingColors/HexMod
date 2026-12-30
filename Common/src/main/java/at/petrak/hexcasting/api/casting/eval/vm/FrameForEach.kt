@@ -7,11 +7,13 @@ import at.petrak.hexcasting.api.casting.iota.IotaType
 import at.petrak.hexcasting.api.casting.iota.ListIota
 import at.petrak.hexcasting.api.utils.TreeList
 import at.petrak.hexcasting.common.lib.hex.HexEvalSounds
+import com.google.common.collect.Iterables
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.server.level.ServerLevel
+import kotlin.math.max
 
 /**
  * A frame representing all the state for a Thoth evaluation.
@@ -70,7 +72,25 @@ data class FrameForEach(
         )
     }
 
-    override fun size() = data.size + code.size + acc.size + contextStack.size + stashedStack.size
+    private val size : Int
+    private val depth : Int
+    override fun size() = size
+    override fun depth() = depth
+
+    init {
+        var totalSize = 1
+        var maxChildDepth = 0
+        for (iota in subIotas()) {
+            totalSize += iota.size()
+            maxChildDepth = max(maxChildDepth, iota.depth())
+        }
+        size = totalSize
+        depth = maxChildDepth + 1
+    }
+
+    override fun subIotas(): Iterable<Iota> {
+        return Iterables.concat(data, code, acc, contextStack, stashedStack)
+    }
 
     override val type: ContinuationFrame.Type<*> = TYPE
 
