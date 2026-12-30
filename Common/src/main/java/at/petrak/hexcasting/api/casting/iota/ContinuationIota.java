@@ -64,7 +64,7 @@ public class ContinuationIota extends Iota {
             continuation = notDone.component2();
         }
 
-        return Math.min(size, 1);
+        return Math.max(size, 1);
     }
 
     @Override
