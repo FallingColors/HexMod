@@ -36,6 +36,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Fixed Entity Iota comparison to use `equals` on entity IDs instead of reference equality ([#1101](https://github.com/FallingColors/HexMod/pull/1101)) @IridescentVoid
 - Corrected field names of the codec for Pattern Iotas and add a graceful fallback for upgrading ([#1120](https://github.com/FallingColors/HexMod/pull/1120), [#1131](https://github.com/FallingColors/HexMod/pull/1131), [#1140](https://github.com/FallingColors/HexMod/pull/1140)) @Master-Bw3 @IridescentVoid
 - Fixed camels not allowing teleportation with riders despite being living entities ([#1355](https://github.com/FallingColors/HexMod/pull/1355)) @Robotgiggle
+- Fixed `Math.min` being used in size computation instead of `Math.max` in Continuation Iotas ([#806](https://github.com/FallingColors/HexMod/pull/806), [#1383](https://github.com/FallingColors/HexMod/pull/1383)) @alexyzer
+- Fixed `subIotas()` not being implemented for Continuation Iotas, previously allowing smuggling iotas ([#806](https://github.com/FallingColors/HexMod/pull/806), [#1383](https://github.com/FallingColors/HexMod/pull/1383)) @alexyzer
 
 ### Internal
 
@@ -46,6 +48,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Changed resource registration to use the IXplatRegister system ([#1212](https://github.com/FallingColors/HexMod/pull/1212)) @Olfi01
 - Operations and actions now accept the old stack and produce the new stack through a TreeList ([#1038](https://github.com/FallingColors/HexMod/pull/1038)) @s5bug
 - Additional data attached to the CastingImage (ie the Ravenmind) now uses a typed component system ([#1012](https://github.com/FallingColors/HexMod/pull/1012)) @miyucomics @Robotgiggle
+- Changes related to `ContinuationIota`, `ContinuationFrame` and `ListIota` ([#1383](https://github.com/FallingColors/HexMod/pull/1383)) @alexyzer
+  - `IotaVisitable` interface generalizing Iota tree traversal 
+  - `iterator()` and `count()` methods for `SpellContinuation` 
+  - `ListIota.size` and `ListIota.depth` moved into `CollectionIota` bundling superclass
+  - Made `ContinuationIota.value` final
 
 ## `0.11.4` - 2026-08-26
 
