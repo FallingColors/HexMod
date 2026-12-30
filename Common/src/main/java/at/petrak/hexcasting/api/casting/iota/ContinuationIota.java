@@ -23,7 +23,7 @@ import java.util.List;
  */
 public class ContinuationIota extends Iota {
     public static final Component DISPLAY = Component.translatable("hexcasting.tooltip.jump_iota").withStyle(ChatFormatting.RED);
-    private SpellContinuation value;
+    private final SpellContinuation value;
     private final int size;
     private final int depth;
 
