@@ -7,6 +7,7 @@ import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.common.lib.hex.HexEvalSounds;
 import at.petrak.hexcasting.common.lib.hex.HexIotaTypes;
+import com.google.common.collect.Iterables;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -69,6 +70,12 @@ public class ContinuationIota extends Iota {
     @Override
     public int depth() {
         return depth;
+    }
+
+    @Override
+    public @NotNull Iterable<Iota> subIotas() {
+        var subIotasIterables = Iterables.transform(value, node -> node.getFrame().subIotas());
+        return Iterables.concat(subIotasIterables); // Iterable<Iterable> -> Iterable..Iterable..Iterable
     }
 
     @Override
