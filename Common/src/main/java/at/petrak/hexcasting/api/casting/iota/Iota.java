@@ -85,26 +85,11 @@ public abstract class Iota implements IotaVisitable<Iota> {
         return false;
     }
 
-    /**
-     * Applies the given operator to all iotas in this iota's tree (recursive subIotas), including this iota.
-     *
-     * @param visitor Applied to this iota then every element of the resulting iota's tree.
-     * @return The iota after all subiotas have been visited (and potentially replaced).
-     * @see IotaVisitable#visit(UnaryOperator)
-     */
     @Override
     public Iota visit(UnaryOperator<Iota> visitor) {
         return visitor.apply(this).visit(visitor);
     }
 
-    /**
-     * This method is called to determine whether the iota is above the max serialisation depth/serialisation count limits.
-     * This is an alternative to deriving subIotas for if your Iota is a datastructure of variable size over something that
-     * doesn't make sense to convert to an Iota iterable, such as {@link ContinuationIota}, or a typed List&lt;Double&gt;.
-     * It should return "1" per "iota sized" unit of memory that it would occupy. Easy option, return the element count of
-     * your data structure.
-     * @see IotaVisitable#size()
-     */
     @Override
     public int size() {
         return 1;
