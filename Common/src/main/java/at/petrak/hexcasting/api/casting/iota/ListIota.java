@@ -82,12 +82,12 @@ public class ListIota extends Iota {
     }
 
     @Override
-    public @Nullable Iterable<Iota> subIotas() {
+    public @NotNull Iterable<Iota> subIotas() {
         return this.getList();
     }
 
     @Override
-    protected Iota visitChildren(UnaryOperator<Iota> visitor) {
+    public Iota visitChildren(UnaryOperator<Iota> visitor) {
         var out = new ArrayList<Iota>();
         boolean conserve = true;
         for (Iota orig : getList()) {
