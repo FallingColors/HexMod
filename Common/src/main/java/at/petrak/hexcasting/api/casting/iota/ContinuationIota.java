@@ -34,7 +34,7 @@ public class ContinuationIota extends Iota {
 
         // No point in lazy evaluation if size is checked immediately after
         var sizeAndDepth = recalcSize();
-        this.size = sizeAndDepth.secondInt();
+        this.size = sizeAndDepth.firstInt();
         this.depth = sizeAndDepth.secondInt();
     }
 
